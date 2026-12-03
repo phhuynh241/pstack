@@ -34,7 +34,7 @@ export const BINARY_EXTENSIONS = new Set([
 
 export const MECHANICAL_REPLACEMENTS = [
   {
-    filePattern: /package\.json$/,
+    filePattern: /(?:package\.json|bun\.lock)$/,
     pattern: /"@cursor-skill\//g,
     replacement: '"@pstack/',
   },
@@ -108,7 +108,7 @@ export const FORBIDDEN_PATTERNS = [
     id: "harness-proprietary-tools",
     category: "harness-specific",
     pattern:
-      /\b(?:agent-transcripts|AskQuestion|AskUserQuestion|create-skill|bugbot|alwaysApply|generalPurpose|subagent_type|deslop|control-ui|control-cli)\b|\.mdc\b|openai\.yaml/i,
+      /bugbot|cursor_automation_id|\b(?:agent-transcripts|AskQuestion|AskUserQuestion|create-skill|alwaysApply|generalPurpose|subagent_type|deslop|control-ui|control-cli)\b|\.mdc\b|openai\.yaml/i,
     reason: "Proprietary harness tool, plugin, file, or flag name",
   },
   {
@@ -137,45 +137,4 @@ export const FORBIDDEN_PATTERNS = [
   },
 ];
 
-export const AUDIT_ALLOWLIST = [
-  {
-    file: "skills/poteto-mode/scripts/watch-pr/github.ts",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\b(?:endCursor|const cursor\s*=|cursor \? cursor : null)\b/,
-  },
-  {
-    file: "skills/poteto-mode/scripts/watch-pr/types.ts",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\bendCursor\b/,
-  },
-  {
-    file: "skills/poteto-mode/scripts/watch-pr/github.test.ts",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\bendCursor\b/,
-  },
-  {
-    file: "skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\bendCursor\b/,
-  },
-  {
-    file: "skills/statechart/scripts/lean/Extract.lean",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\bcursor\b/,
-  },
-  {
-    file: "skills/statechart/scripts/lean/frontends/facts.ts",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\bcursor\b/,
-  },
-  {
-    file: "skills/statechart/scripts/lean/ir.ts",
-    ruleId: "harness-cursor-brand",
-    linePattern: /\bcursor\b/,
-  },
-  {
-    file: "skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json",
-    ruleId: "harness-cursor-brand",
-    linePattern: /"cursor"/,
-  },
-];
+export const AUDIT_ALLOWLIST = [];

@@ -224,12 +224,24 @@ export function auditDirectory(targetRoot, options = {}) {
   };
 }
 
+function resolveSkillsDir(targetRoot) {
+  const nested = path.join(targetRoot, "skills");
+  if (fs.existsSync(nested)) return nested;
+  const entries = fs.existsSync(targetRoot)
+    ? fs.readdirSync(targetRoot, { withFileTypes: true })
+    : [];
+  const looksLikeSkillsRoot = entries.some(
+    (entry) =>
+      entry.isDirectory() &&
+      fs.existsSync(path.join(targetRoot, entry.name, "SKILL.md"))
+  );
+  return looksLikeSkillsRoot ? targetRoot : nested;
+}
+
 function main() {
   const argPath = process.argv[2];
   const targetRoot = argPath ? path.resolve(argPath) : process.cwd();
-  const skillsSubdir = fs.existsSync(path.join(targetRoot, "skills"))
-    ? path.join(targetRoot, "skills")
-    : targetRoot;
+  const skillsSubdir = resolveSkillsDir(targetRoot);
 
   const result = auditDirectory(targetRoot, { skillsDir: skillsSubdir });
   if (result.ok) {
