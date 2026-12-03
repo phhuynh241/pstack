@@ -4,6 +4,15 @@ This repository pulls changes directly from canonical upstream (`sync-state.json
 
 The `main` branch never stores raw upstream commits or hardcoded vendor text. Instead, `scripts/sync-upstream.mjs` computes the normalized delta between the last synced upstream commit and the latest upstream commit, then merges only changed files into `main` with `git merge-file`.
 
+## Automated daily sync
+
+`.github/workflows/sync-upstream.yml` runs daily at 14:17 UTC (and on manual workflow dispatch). When upstream has no new commits under `pstack/`, the job exits cleanly and makes no changes.
+
+When upstream advances, the workflow runs `scripts/sync-upstream.mjs`, runs `npm run audit` and `npm test`, pushes branch `sync/upstream`, and opens or updates a pull request assigned to the repository owner with an `@mention` in the body:
+
+- If sync, audit, and tests all pass, review the diff, merge the pull request, and run `npx skills update -g -y` locally.
+- If a merge conflict or new model or harness reference is detected, the pull request opens with `[action required]` and exact violation lines, and the Actions job fails so you are notified. Check out `sync/upstream`, resolve the flagged lines, verify `npm run audit && npm test`, push, and merge.
+
 ## Prerequisites
 
 - Git
