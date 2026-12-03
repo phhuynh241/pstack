@@ -190,12 +190,19 @@ export function syncUpstream(options = {}) {
   const force = Boolean(options.force);
 
   if (!checkOnly && !force && fs.existsSync(path.join(repoRoot, ".git"))) {
-    const dirty = runGitOrThrow(
-      ["-C", repoRoot, "status", "--porcelain", "--", "skills", "sync-state.json"]
-    );
+    const dirty = runGitOrThrow([
+      "-C",
+      repoRoot,
+      "status",
+      "--porcelain",
+      "--",
+      "skills",
+      "sync-state.json",
+      "LICENSE",
+    ]);
     if (dirty.length > 0) {
       throw new Error(
-        "Working tree has uncommitted changes in skills/ or sync-state.json. Commit or stash them, or pass --force."
+        "Working tree has uncommitted changes in skills/, sync-state.json, or LICENSE. Commit or stash them, or pass --force."
       );
     }
   }
@@ -281,6 +288,15 @@ export function syncUpstream(options = {}) {
     };
     fs.writeFileSync(statePath, `${JSON.stringify(nextState, null, 2)}\n`, "utf8");
 
+    const pkgPath = path.join(repoRoot, "package.json");
+    if (fs.existsSync(pkgPath) && newVersion) {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+      if (pkg.version !== newVersion) {
+        pkg.version = newVersion;
+        fs.writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`, "utf8");
+      }
+    }
+
     const audit = auditDirectory(repoRoot);
     return {
       status:
@@ -347,6 +363,8 @@ function main() {
     for (const v of result.audit.violations) {
       console.error(`  ${v.file}:${v.line} [${v.ruleId}] ${v.detail}`);
     }
+  }
+  if (s.conflicted.length > 0 || !result.audit.ok) {
     process.exit(1);
   }
   console.log(

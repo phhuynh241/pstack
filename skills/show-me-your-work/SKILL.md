@@ -64,7 +64,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Independent review of the trail
 
-Before handing back, spawn a fresh reviewer subagent using the `trail reviewer` line in `.agents/pstack-models.md` or `~/.agents/pstack-models.md`. In `mode: multi`, pick a configured model that differs from the model that did the work. In single-model mode (the default), spawn a fresh independent subagent on `inherit-parent` (omit `model`). Self-review in the same conversation is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Apply the configured reasoning budget per the Subagents and model configuration section of the **poteto-mode** skill.
+Before handing back, spawn a fresh reviewer subagent using the `trail reviewer` line in `.agents/pstack-models.md` or `~/.agents/pstack-models.md`. In `mode: multi`, pick a configured model that differs from the model that did the work. In single-model mode (the default), spawn a fresh independent subagent on `inherit-parent` (omit `model`). Self-review in the same conversation is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Apply the configured reasoning budget per the Subagents section of the **poteto-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

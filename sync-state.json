@@ -2,21 +2,5 @@
   "upstreamRepo": "https://github.com/cursor/plugins.git",
   "upstreamPath": "pstack",
   "upstreamCommit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-  "upstreamVersion": "0.15.50",
-  "excludedSkills": [
-    "make-bot-ui"
-  ],
-  "renamedFiles": {
-    "skills/poteto-mode/references/bugbot-triage.md": "skills/poteto-mode/references/review-bot-triage.md"
-  },
-  "extraCopies": [
-    {
-      "from": "agents/comment-sicko.md",
-      "to": "skills/no-comments/references/comment-sicko.md"
-    },
-    {
-      "from": "LICENSE",
-      "to": "LICENSE"
-    }
-  ]
+  "upstreamVersion": "0.15.50"
 }

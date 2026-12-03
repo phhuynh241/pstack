@@ -14,17 +14,20 @@ Interactive install (select skills and your target harness):
 npx skills add phhuynh241/pstack
 ```
 
-Install into a specific harness non-interactively:
+Target a harness non-interactively:
 
 ```bash
-# Project-level install into .agents/skills/ (Antigravity, Orca workspaces, and universal agents)
-npx skills add phhuynh241/pstack -a antigravity -y
+# User-level install into ~/.agents/skills/ (Orca and universal Agent Skills harnesses)
+npx skills add phhuynh241/pstack -g -a universal -y
+
+# Project-level install into .agents/skills/
+npx skills add phhuynh241/pstack -a universal -y
+
+# User-level install into ~/.gemini/config/skills/ (Antigravity)
+npx skills add phhuynh241/pstack -g -a antigravity -y
 
 # Install specific skills only
-npx skills add phhuynh241/pstack -s poteto-mode setup-pstack arena -a antigravity -y
-
-# User-level (global) install
-npx skills add phhuynh241/pstack -g
+npx skills add phhuynh241/pstack -s poteto-mode setup-pstack arena -g -a universal -y
 ```
 
 List all 58 skills in this repository without installing:
@@ -33,10 +36,7 @@ List all 58 skills in this repository without installing:
 npx skills add phhuynh241/pstack --list
 ```
 
-Note on skill directories:
-
-- Project-level installs with `-a antigravity` or `-a universal` place skills in `.agents/skills/<skill>/`, which Orca and other Agent Skills harnesses read automatically.
-- User-level installs with `-g` place skills in the selected harness's global skills directory. Run `npx skills add phhuynh241/pstack -g` interactively to confirm the exact target directory for your harness.
+If you previously installed skills from another pstack repository, remove old global skills first (`npx skills remove -g --all` or remove specific retired skills such as `make-bot-ui`) so stale prompts do not remain alongside the sanitized skills.
 
 ## Configure models
 

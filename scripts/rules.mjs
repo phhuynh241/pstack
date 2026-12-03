@@ -112,6 +112,12 @@ export const FORBIDDEN_PATTERNS = [
     reason: "Proprietary harness tool, plugin, file, or flag name",
   },
   {
+    id: "harness-loop-command",
+    category: "harness-specific",
+    pattern: /(?:^|[\s`"'(\[])\/loop(?:\s|$|[`"').,])/,
+    reason: "Harness-specific /loop slash command",
+  },
+  {
     id: "harness-task-tool",
     category: "harness-specific",
     pattern: /`Task`/,

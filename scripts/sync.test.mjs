@@ -57,6 +57,7 @@ describe("audit gate", () => {
           "Also check grok-3 and gpt-5.",
           "Use Cursor with ~/.cursor/rules/pstack-models.mdc and AskQuestion.",
           "Spawn `Task` with subagent_type: generalPurpose and environment: \"cloud\".",
+          "Run /loop 1h to poll.",
           "Triage isBugbot findings.",
           "Broken link: [missing](../missing/SKILL.md).",
           "<<<<<<< local",
@@ -84,6 +85,7 @@ describe("audit gate", () => {
         "harness-specific-dirs",
         "harness-model-mdc",
         "harness-proprietary-tools",
+        "harness-loop-command",
         "harness-task-tool",
         "harness-cloud-agents",
         "broken-relative-link",
@@ -320,6 +322,80 @@ describe("syncUpstream 3-way merge and idempotency", () => {
       assert.ok(
         leakSync.audit.violations.some((v) => v.ruleId === "model-gemini-family")
       );
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("exits non-zero when a non-skills file such as LICENSE conflicts", () => {
+    const tmp = makeTempDir("pstack-sync-conflict-");
+    const upstreamRepo = path.join(tmp, "upstream");
+    const localRepo = path.join(tmp, "local");
+
+    try {
+      fs.mkdirSync(upstreamRepo, { recursive: true });
+      git(upstreamRepo, ["init", "-b", "main"]);
+      git(upstreamRepo, ["config", "user.email", "test@example.com"]);
+      git(upstreamRepo, ["config", "user.name", "Test"]);
+
+      writeFile(
+        upstreamRepo,
+        "pstack/plugin.json",
+        JSON.stringify({ name: "pstack", version: "1.0.0" })
+      );
+      writeFile(upstreamRepo, "pstack/LICENSE", "MIT License\nLine 1\n");
+      writeFile(
+        upstreamRepo,
+        "pstack/skills/bro/SKILL.md",
+        "---\nname: bro\ndescription: Plain words.\n---\n\n# Bro\n"
+      );
+      git(upstreamRepo, ["add", "-A"]);
+      git(upstreamRepo, ["commit", "-m", "v1"]);
+      const v1 = git(upstreamRepo, ["rev-parse", "HEAD"]);
+
+      writeFile(upstreamRepo, "pstack/LICENSE", "MIT License\nUpstream change\n");
+      git(upstreamRepo, ["add", "-A"]);
+      git(upstreamRepo, ["commit", "-m", "v2"]);
+      const v2 = git(upstreamRepo, ["rev-parse", "HEAD"]);
+
+      fs.mkdirSync(localRepo, { recursive: true });
+      writeFile(
+        localRepo,
+        "sync-state.json",
+        JSON.stringify(
+          {
+            upstreamRepo,
+            upstreamPath: "pstack",
+            upstreamCommit: v1,
+            upstreamVersion: "1.0.0",
+          },
+          null,
+          2
+        )
+      );
+      writeFile(localRepo, "LICENSE", "MIT License\nLocal incompatible edit\n");
+      writeFile(
+        localRepo,
+        "skills/bro/SKILL.md",
+        "---\nname: bro\ndescription: Plain words.\n---\n\n# Bro\n"
+      );
+
+      const cli = spawnSync(
+        process.execPath,
+        [
+          path.join(REPO_ROOT, "scripts/sync-upstream.mjs"),
+          "--repo-root",
+          localRepo,
+          "--upstream-repo",
+          upstreamRepo,
+          "--target-ref",
+          v2,
+          "--force",
+        ],
+        { encoding: "utf8" }
+      );
+      assert.equal(cli.status, 1, `Expected exit 1 on LICENSE conflict, got ${cli.status}: ${cli.stdout} ${cli.stderr}`);
+      assert.ok(cli.stderr.includes("LICENSE"), cli.stderr);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

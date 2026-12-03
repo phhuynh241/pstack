@@ -338,17 +338,14 @@ function isReviewBot(comment: T.ReviewComment | null): boolean {
   const author = (comment.authorLogin ?? "").toLowerCase();
   const body = comment.body.toLowerCase();
   const extraLogins = configuredReviewBotLogins();
-  return (
+  const isBotLogin =
     author.endsWith("[bot]") ||
-    author.includes("review-bot") ||
-    extraLogins.includes(author) ||
-    [
-      "automation_id:",
-      "agentic security review",
-      "description start",
-      "review automation",
-    ].some((token) => body.includes(token))
-  );
+    /(?:^|[-_])bot$/.test(author) ||
+    extraLogins.includes(author);
+  const hasStructuredMarker =
+    /(?:^|\s)(?:run_id|automation_id):\s*[a-z0-9_.:-]+/i.test(comment.body) ||
+    body.includes("agentic security review");
+  return isBotLogin || hasStructuredMarker;
 }
 function passKey(comment: T.ReviewComment | null): string | null {
   if (comment === null) return null;

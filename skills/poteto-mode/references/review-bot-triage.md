@@ -1,6 +1,6 @@
 # Review-bot triage
 
-Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles automated PR review bot comments. The goal is not to ignore automated review bots by default. The goal is to stop treating every comment as a required code change.
+Use this reference when the Babysit playbook (`../playbooks/babysit.md`) handles automated PR review bot comments. The goal is not to ignore automated review bots by default. The goal is to stop treating every comment as a required code change. When running `scripts/watch-pr/watch-pr`, set `PSTACK_REVIEW_BOT_LOGINS` (comma-separated) to register custom review-bot GitHub logins whose GraphQL actor name does not end in `bot`.
 
 ## Decision rubric
 

@@ -19,7 +19,7 @@ Open a todolist with one entry per phase before launching anything.
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape. Partition into slices, race N workers on identical briefs, or mix both. For a race or mixed shape, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Pick the worker model from the `swarm workers` line in `.agents/pstack-models.md` or `~/.agents/pstack-models.md`. When no config or line exists, or when the value is `auto` or `inherit-parent`, omit `model` so workers run on the active session model. If the subagent tool rejects a configured slug, omit `model` and report the fallback. For a multi-model comparison race, name each arm's configured model up front. Apply the configured reasoning budget per the Subagents and model configuration section of the **poteto-mode** skill.
+3. Pick the worker model from the `swarm workers` line in `.agents/pstack-models.md` or `~/.agents/pstack-models.md`. When no config or line exists, or when the value is `auto` or `inherit-parent`, omit `model` so workers run on the active session model. If the subagent tool rejects a configured slug, omit `model` and report the fallback. For a multi-model comparison race, name each arm's configured model up front. Apply the configured reasoning budget per the Subagents section of the **poteto-mode** skill.
 4. Give each worker its own writable output or isolated git worktree when it writes. When workers verify or measure commits, each brief names the exact SHAs. A measurement brief also names the method (sample count, what one sample is, order). The worker records both in its result.
 
 ## Phase B: Fan out

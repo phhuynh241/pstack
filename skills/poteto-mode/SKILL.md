@@ -81,7 +81,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
 
-## Subagents and model configuration
+## Subagents
 
 The chat that receives `/poteto-mode` runs the playbook itself. Use your harness's subagent tool for delegated code-writing, exploration, and verification steps. If your harness has no subagent tool, execute each delegated step sequentially yourself while preserving the same review separation.
 
