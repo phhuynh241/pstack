@@ -1,0 +1,16 @@
+{
+  "name": "pstack",
+  "version": "0.15.50",
+  "private": true,
+  "type": "module",
+  "description": "Model-agnostic and harness-agnostic pstack Agent Skills synced from canonical upstream.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "audit": "node scripts/audit.mjs",
+    "sync": "node scripts/sync-upstream.mjs",
+    "sync:check": "node scripts/sync-upstream.mjs --check",
+    "test": "node --test scripts/sync.test.mjs"
+  }
+}
