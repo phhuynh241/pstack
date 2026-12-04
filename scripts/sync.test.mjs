@@ -37,7 +37,7 @@ describe("audit gate", () => {
       true,
       `Expected 0 violations, got: ${JSON.stringify(result.violations, null, 2)}`
     );
-    assert.equal(result.skillCount, 58);
+    assert.equal(result.skillCount, 59);
   });
 
   it("rejects hardcoded model, vendor, harness, link, and conflict violations", () => {
