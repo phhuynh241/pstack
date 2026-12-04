@@ -1,6 +1,6 @@
 {
   "upstreamRepo": "https://github.com/cursor/plugins.git",
   "upstreamPath": "pstack",
-  "upstreamCommit": "eb55343ae3a4756eb49fee9367d1e870992414b4",
-  "upstreamVersion": "0.15.50"
+  "upstreamCommit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+  "upstreamVersion": "0.15.51"
 }

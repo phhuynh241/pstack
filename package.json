@@ -1,6 +1,6 @@
 {
   "name": "pstack",
-  "version": "0.15.50",
+  "version": "0.15.51",
   "private": true,
   "type": "module",
   "description": "Model-agnostic and harness-agnostic pstack Agent Skills synced from canonical upstream.",
