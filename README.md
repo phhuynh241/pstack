@@ -8,29 +8,37 @@ Every skill under `skills/` follows the [Agent Skills](https://agentskills.io) f
 
 Use the [`skills` CLI](https://skills.sh) to install skills into your project or user environment.
 
-Interactive install (select skills and your target harness):
+Interactive user-level install (search skills and pick all target harnesses such as Claude Code, Antigravity, Codex, Cursor, OpenCode, etc.):
 
 ```bash
-npx skills add phhuynh241/pstack
+npx skills add phhuynh241/pstack -g
 ```
 
-Target a harness non-interactively:
+Target harnesses non-interactively:
 
 ```bash
-# User-level install into ~/.agents/skills/ (Orca and universal Agent Skills harnesses)
-npx skills add phhuynh241/pstack -g -a universal -y
+# User-level install across universal (~/.agents/skills/), Claude Code (~/.claude/skills/),
+# and Antigravity (~/.gemini/config/skills/). Pass --copy on Windows so Antigravity does not
+# skip NTFS directory junctions.
+npx skills add phhuynh241/pstack -g -a universal claude-code antigravity --copy -y
 
 # Project-level install into .agents/skills/
 npx skills add phhuynh241/pstack -a universal -y
 
-# User-level install into ~/.gemini/config/skills/ (Antigravity)
-npx skills add phhuynh241/pstack -g -a antigravity -y
+# Antigravity-only user-level install into ~/.gemini/config/skills/
+npx skills add phhuynh241/pstack -g -a antigravity --copy -y
 
 # Install specific skills only
-npx skills add phhuynh241/pstack -s poteto-mode setup-pstack arena -g -a universal -y
+npx skills add phhuynh241/pstack -s poteto-mode setup-pstack arena -g -a universal claude-code antigravity --copy -y
 ```
 
-List all 58 skills in this repository without installing:
+In Antigravity, you can also install `pstack` as a native plugin (uses the root `plugin.json`, exposing skills as `/pstack:<name>`):
+
+```bash
+agy plugin install https://github.com/phhuynh241/pstack
+```
+
+List all 59 skills in this repository without installing:
 
 ```bash
 npx skills add phhuynh241/pstack --list

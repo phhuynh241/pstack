@@ -243,6 +243,11 @@ describe("syncUpstream 3-way merge and idempotency", () => {
       );
       writeFile(
         localRepo,
+        "plugin.json",
+        JSON.stringify({ name: "pstack", version: "1.0.0" }, null, 2)
+      );
+      writeFile(
+        localRepo,
         "skills/bro/SKILL.md",
         "---\nname: bro\ndescription: Plain English restatement.\n---\n\n# Bro\n\nVersion 1.\n"
       );
@@ -279,6 +284,11 @@ describe("syncUpstream 3-way merge and idempotency", () => {
       });
       assert.equal(first.status, "synced");
       assert.equal(first.audit.ok, true);
+      assert.equal(
+        JSON.parse(fs.readFileSync(path.join(localRepo, "plugin.json"), "utf8"))
+          .version,
+        "1.1.0"
+      );
       assert.deepEqual(first.summary.added, ["skills/fresh/SKILL.md"]);
       assert.deepEqual(first.summary.deleted, ["skills/retired/SKILL.md"]);
       assert.equal(first.summary.conflicted.length, 0);
@@ -374,6 +384,11 @@ describe("syncUpstream 3-way merge and idempotency", () => {
         )
       );
       writeFile(localRepo, "LICENSE", "MIT License\nLocal incompatible edit\n");
+      writeFile(
+        localRepo,
+        "plugin.json",
+        JSON.stringify({ name: "pstack", version: "1.0.0" }, null, 2)
+      );
       writeFile(
         localRepo,
         "skills/bro/SKILL.md",

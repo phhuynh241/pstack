@@ -288,12 +288,18 @@ export function syncUpstream(options = {}) {
     };
     fs.writeFileSync(statePath, `${JSON.stringify(nextState, null, 2)}\n`, "utf8");
 
-    const pkgPath = path.join(repoRoot, "package.json");
-    if (fs.existsSync(pkgPath) && newVersion) {
-      const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
-      if (pkg.version !== newVersion) {
-        pkg.version = newVersion;
-        fs.writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`, "utf8");
+    for (const manifestName of ["package.json", "plugin.json"]) {
+      const manifestPath = path.join(repoRoot, manifestName);
+      if (fs.existsSync(manifestPath) && newVersion) {
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+        if (manifest.version !== newVersion) {
+          manifest.version = newVersion;
+          fs.writeFileSync(
+            manifestPath,
+            `${JSON.stringify(manifest, null, 2)}\n`,
+            "utf8"
+          );
+        }
       }
     }
 

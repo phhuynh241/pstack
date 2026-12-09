@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack",
+  "version": "0.15.51",
+  "description": "Model-agnostic and harness-agnostic pstack Agent Skills synced from canonical upstream.",
+  "author": {
+    "name": "Peter Huynh"
+  },
+  "homepage": "https://github.com/phhuynh241/pstack",
+  "repository": "https://github.com/phhuynh241/pstack",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "poteto-mode",
+    "workflow",
+    "principles",
+    "agent-style",
+    "subagents",
+    "unslop"
+  ]
+}
